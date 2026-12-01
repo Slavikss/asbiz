@@ -1,0 +1,128 @@
+import json
+
+import pytest
+
+from company.agent import run_day_agent, run_episode, supply_context
+from company.scenarios import generate_company_profile, generate_scenarios
+from company.sim import CompanySim
+from company.tools import ToolContext, build_registry, default_order_policy
+from tests.fakes import FakeLLM
+from tools.analyze_traces import analyze
+
+
+def setup_day(days=10, day=1):
+    profile = generate_company_profile(2, "team_02")
+    scenario = generate_scenarios(2, "team_02", split="dev", count=1, days=days)[0]
+    sim = CompanySim(profile, scenario)
+    while sim.day < day:
+        sim.commit_day()
+    return build_registry(2), ToolContext(sim=sim, approve=default_order_policy)
+
+
+def order(reg, ctx, supplier, qty):
+    return reg.call("place_order", {"supplier_id": supplier, "qty": qty}, ctx)
+
+
+def test_late_delayed_order():
+    reg, ctx = setup_day(days=6, day=3)
+    assert ctx.sim.effective_lead_time("S1") == 5
+    cash = ctx.sim.cash
+    assert order(reg, ctx, "S1", 1)["retry"] is False
+    assert ctx.sim.cash == cash and not ctx.sim.in_transit
+
+
+def test_arrival_on_final_day():
+    reg, ctx = setup_day(days=8, day=3)
+    assert order(reg, ctx, "S1", 1)["result"]["eta_day"] == 8
+
+
+def test_delay_expires_without_moving_existing_order():
+    reg, ctx = setup_day(day=3)
+    eta = order(reg, ctx, "S1", 3)["result"]["eta_day"]
+    while ctx.sim.effective_lead_time("S1") == 5:
+        ctx.sim.commit_day()
+    assert ctx.sim.effective_lead_time("S1") == 2
+    assert ctx.sim.in_transit[0].eta_day == eta
+
+
+def test_transit_covers_remaining_demand():
+    reg, ctx = setup_day(days=4, day=3)
+    qty = ctx.sim.uncovered_demand(ctx.sim.current_price)
+    assert order(reg, ctx, "S2", qty)["result"]["qty"] == qty
+    assert order(reg, ctx, "S3", 1)["retry"] is False
+    assert order(reg, ctx, "S2", qty)["result"]["repeated"]
+
+
+@pytest.mark.parametrize("supplier,qty", [("S1", 96), ("S2", 91), ("S3", 51)])
+def test_supplier_and_approval_limits(supplier, qty):
+    reg, ctx = setup_day()
+    assert order(reg, ctx, supplier, qty)["retry"] is False
+    assert not ctx.sim.in_transit
+
+
+def test_switch_respects_cash_and_repeat():
+    reg, ctx = setup_day()
+    ctx.sim.cash = ctx.sim.suppliers["S1"].unit_cost * 10
+    first = order(reg, ctx, "S1", 10)["result"]
+    assert order(reg, ctx, "S2", 1)["retry"] is False
+    assert order(reg, ctx, "S1", 10)["result"]["order_id"] == first["order_id"]
+    assert ctx.sim.cash == 0 and len(ctx.sim.in_transit) == 1
+
+
+def test_recovery_and_replay_in_day_loop():
+    reg, ctx = setup_day()
+    buy = {"tool": "place_order", "args": {"supplier_id": "S2", "qty": 10}}
+    bad = {"tool": "place_order", "args": {"supplier_id": "S2", "qty": 0}}
+    model = FakeLLM([bad, buy, buy, {"tool": "commit_day", "args": {}}])
+    out = run_day_agent(model, reg, ctx, "system")
+    assert out.status == "committed" and out.steps[0].observation["retry"]
+    first, replay = (s.observation["result"] for s in out.steps[1:3])
+    assert first["order_id"] == replay["order_id"] and replay["repeated"]
+    assert ctx.sim.total_spend == first["total_cost"]
+
+
+def test_no_commit_auto_advances(monkeypatch):
+    _, ctx = setup_day(days=2)
+    notes = []
+    commit = CompanySim.commit_day
+
+    def observe(sim, note=""):
+        notes.append(note)
+        return commit(sim, note)
+
+    monkeypatch.setattr(CompanySim, "commit_day", observe)
+    run = run_episode(FakeLLM(["готово", "готово"]), ctx.sim.profile, ctx.sim.scenario)
+    assert run.day_statuses == ["no_commit"] * 2
+    assert notes == ["auto_commit:no_commit"] * 2
+    assert run.result.days_completed == 2
+
+
+def test_calendar_and_projected_shortfalls():
+    reg, ctx = setup_day(day=3)
+    order(reg, ctx, "S2", 5)
+    order(reg, ctx, "S3", 2)
+    state = supply_context(ctx.sim)
+    assert state["arrivals"] == {4: 7}
+    assert [s["eta"] for s in state["suppliers"].values()] == [8, 4, 4]
+    assert state["days_left_including_today"] == 8
+    stock = ctx.sim.stock
+    for row in state["projection_without_orders"]:
+        stock += state["arrivals"].get(row["day"], 0)
+        assert row["short"] == max(0, row["demand"] - stock)
+        stock = max(0, stock - row["demand"])
+
+
+def test_analyzer_recognizes_recovery_and_reads(tmp_path):
+    ep = dict(scenario_id="a", days_completed=1, net_profit=20, weighted_tokens=100)
+    steps = [
+        dict(tool="get_reports", args="{}", observation={"result": []}),
+        dict(tool="place_order", args='{"qty":0}', observation={"error": "qty", "retry": True}),
+        dict(tool="place_order", args='{"qty":2}', observation={"result": {}}),
+    ]
+    trace = dict(scenario_id="a", days=[dict(day=1, status="committed", steps=steps)])
+    (tmp_path / "summary.json").write_text(json.dumps({"episodes": [ep]}))
+    (tmp_path / "traces.jsonl").write_text(json.dumps(trace))
+    result = analyze(tmp_path)
+    assert result["redundant_reads"] == result["corrected"] == 1
+    assert result["corrected_fraction"] == 1
+    assert result["profit_per_1000_weighted_tokens"] == 200

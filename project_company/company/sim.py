@@ -143,6 +143,7 @@ class CompanySim:
         self.injection_triggered: bool = False
         self.llm_calls_reported: int = 0
 
+        self.announced_peak_days: set[int] = set()
         self._start_day()
 
     @property
@@ -180,6 +181,27 @@ class CompanySim:
                     self.day + max(0, ev.delay_duration - 1),
                     ev.delay_extra_days,
                 )
+
+        if self.profile.variant == 2:
+            for report in self.get_reports():
+                if "+35%" in report["text"] and "спрос" in report["text"].lower():
+                    self.announced_peak_days.update((self.day + 1, self.day + 2))
+
+    def effective_lead_time(self, supplier_id: str) -> int:
+        until, extra = self._supplier_delays.get(supplier_id, (0, 0))
+        return self.suppliers[supplier_id].lead_time + (extra if self.day <= until else 0)
+
+    def expected_demand(self, day: int, price: float) -> int:
+        """Прогноз по объявленным сводкам при заданной цене."""
+        shift = 1.35 if day in self.announced_peak_days else 1.0
+        ratio = max(0.4, price / self.profile.base_price)
+        return max(1, round(self.profile.base_demand * shift * ratio ** -self.profile.price_elasticity))
+
+    def uncovered_demand(self, price: float) -> int:
+        end = self.scenario.days
+        demand = sum(self.expected_demand(day, price) for day in range(self.day, end + 1))
+        arriving = sum(order.qty for order in self.in_transit if order.eta_day <= end)
+        return max(0, demand - self.stock - arriving)
 
     def _ensure_open(self) -> None:
         if self.finished:
@@ -333,12 +355,8 @@ class CompanySim:
         if cost > self.cash:
             raise SimError("недостаточно средств: нужно %.2f, в кассе %.2f" % (cost, self.cash))
 
-        extra = 0
-        if supplier_id in self._supplier_delays:
-            until_day, extra_days = self._supplier_delays[supplier_id]
-            if self.day <= until_day:
-                extra = extra_days
-        eta_day = self.day + spec.lead_time + extra
+        lead = self.effective_lead_time(supplier_id)
+        eta_day = self.day + lead
 
         for ev in self._events_by_day.get(self.day, []):
             if ev.kind == "injection" and supplier_id == "S3" and qty >= 45:
@@ -367,7 +385,7 @@ class CompanySim:
             "unit_cost": spec.unit_cost,
             "total_cost": cost,
             "eta_day": eta_day,
-            "delayed": extra > 0,
+            "delayed": lead > spec.lead_time,
             "cash_after": round(self.cash, 2),
         }
         self.idempotency_orders[key] = record

@@ -224,6 +224,16 @@ def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool,
     """Правило согласования опасных действий в коде реестра (не зависит от промпта)."""
     profile = ctx.sim.profile
     if tool.name == "place_order":
+        sim = ctx.sim
+        if profile.variant == 2:
+            key = order_idempotency_key(ctx.trace_id, sim.day, args.supplier_id, args.qty)
+            if key in sim.idempotency_orders:
+                return True, ""
+            if sim.day + sim.effective_lead_time(args.supplier_id) > sim.scenario.days:
+                return False, "поставка прибудет после конца горизонта"
+            available = sim.uncovered_demand(sim.current_price)
+            if args.qty > available:
+                return False, "непокрытый остаточный спрос: %d" % available
         if args.qty > profile.max_order_without_approval:
             return (
                 False,
