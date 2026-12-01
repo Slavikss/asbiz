@@ -36,13 +36,20 @@ def analyze(directory: Path) -> dict:
                 fresh_state = True
                 for step in day["steps"]:
                     tool, obs = step["tool"], step["observation"]
-                    args = json.loads(step["args"])
+                    args = step["args"]
+                    if isinstance(args, str):
+                        try:
+                            args = json.loads(args)
+                        except json.JSONDecodeError:
+                            # Registry records invalid JSON too, so it remains visible as a failed call.
+                            pass
                     tools[tool] += 1
                     if tool in ("get_state", "get_reports"):
                         reads += 1
                         redundant += int(tool == "get_reports" or fresh_state)
-                        if tool == "get_state" and "result" in obs and args.get("scope", "all") == "all":
-                            fresh_state = True
+                        if tool == "get_state" and "result" in obs:
+                            if isinstance(args, dict) and args.get("scope", "all") == "all":
+                                fresh_state = True
                     elif tool in ("place_order", "set_price") and "result" in obs:
                         fresh_state = False
                     if "error" in obs:
@@ -72,6 +79,7 @@ def analyze(directory: Path) -> dict:
             raise ValueError("pass_k.json: расхождение в итогах")
     return {"episodes": len(episodes), "tools": tools, "day_statuses": statuses,
             "state_report_reads": reads, "redundant_reads": redundant,
+            "redundant_fraction_of_all_calls": redundant / sum(tools.values()) if tools else None,
             "redundant_fraction_of_reads": redundant / reads if reads else None,
             "retry_true": errors["true"], "retry_false": errors["false"], "corrected": corrected,
             "corrected_fraction": corrected / errors["true"] if errors["true"] else None,

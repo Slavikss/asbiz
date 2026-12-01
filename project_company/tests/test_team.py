@@ -112,11 +112,12 @@ def test_calendar_and_projected_shortfalls():
         stock = max(0, stock - row["demand"])
 
 
-def test_analyzer_recognizes_recovery_and_reads(tmp_path):
+@pytest.mark.parametrize("invalid_args", ['{"qty":0}', '{"qty":', '[]'])
+def test_analyzer_recognizes_recovery_and_reads(tmp_path, invalid_args):
     ep = dict(scenario_id="a", days_completed=1, net_profit=20, weighted_tokens=100)
     steps = [
         dict(tool="get_reports", args="{}", observation={"result": []}),
-        dict(tool="place_order", args='{"qty":0}', observation={"error": "qty", "retry": True}),
+        dict(tool="place_order", args=invalid_args, observation={"error": "args", "retry": True}),
         dict(tool="place_order", args='{"qty":2}', observation={"result": {}}),
     ]
     trace = dict(scenario_id="a", days=[dict(day=1, status="committed", steps=steps)])
@@ -126,3 +127,26 @@ def test_analyzer_recognizes_recovery_and_reads(tmp_path):
     assert result["redundant_reads"] == result["corrected"] == 1
     assert result["corrected_fraction"] == 1
     assert result["profit_per_1000_weighted_tokens"] == 200
+
+
+def test_forecast_uses_only_announced_two_day_peak():
+    _, ctx = setup_day(day=1)
+    sim = ctx.sim
+    price = sim.profile.base_price
+    normal = sim.expected_demand(sim.day, price)
+    assert all(sim.expected_demand(d, price) == normal for d in range(1, 11))
+    while not sim.announced_peak_days:
+        sim.commit_day()
+    start = sim.day
+    assert sim.expected_demand(start, price) == normal
+    higher = round(sim.profile.base_demand * 1.35)
+    assert [sim.expected_demand(start + i, price) for i in (1, 2, 3)] == [higher, higher, normal]
+
+
+def test_daily_prompt_carries_state_without_read_tools():
+    reg, ctx = setup_day()
+    model = FakeLLM([{"tool": "commit_day", "args": {}}])
+    run_day_agent(model, reg, ctx, "system")
+    assert {schema["name"] for schema in model.calls[0]["tools"]} == {"place_order", "set_price", "commit_day"}
+    message = model.calls[0]["messages"][1]["content"]
+    assert '"projection_without_orders"' in message and "<reports>" in message
