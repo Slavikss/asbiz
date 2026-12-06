@@ -1,0 +1,142 @@
+[
+  {
+    "id": "D01",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 3
+  },
+  {
+    "id": "D02",
+    "split": "holdout",
+    "run": "v1/run_1",
+    "scenario_id": "v2_dev_04",
+    "day": 5
+  },
+  {
+    "id": "D03",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 1
+  },
+  {
+    "id": "D04",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 2
+  },
+  {
+    "id": "D05",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_04",
+    "day": 9
+  },
+  {
+    "id": "D06",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 6
+  },
+  {
+    "id": "D07",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 5
+  },
+  {
+    "id": "D08",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 9
+  },
+  {
+    "id": "D09",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 4
+  },
+  {
+    "id": "D10",
+    "split": "calibration",
+    "run": "v1/run_1",
+    "scenario_id": "v2_dev_02",
+    "day": 3
+  },
+  {
+    "id": "D11",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 1
+  },
+  {
+    "id": "D12",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 7
+  },
+  {
+    "id": "D13",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 10
+  },
+  {
+    "id": "D14",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 6
+  },
+  {
+    "id": "D15",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 8
+  },
+  {
+    "id": "D16",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 2
+  },
+  {
+    "id": "D17",
+    "split": "calibration",
+    "run": "v0",
+    "scenario_id": "v2_dev_01",
+    "day": 8
+  },
+  {
+    "id": "D18",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 4
+  },
+  {
+    "id": "D19",
+    "split": "holdout",
+    "run": "v0",
+    "scenario_id": "v2_dev_03",
+    "day": 7
+  },
+  {
+    "id": "D20",
+    "split": "calibration",
+    "run": "v1/run_1",
+    "scenario_id": "v2_dev_02",
+    "day": 5
+  }
+]

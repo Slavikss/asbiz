@@ -1,0 +1,3002 @@
+{
+  "ce_s1_early": {
+    "baseline": [
+      {
+        "day": 1,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D01-01",
+          "supplier_id": "S1",
+          "qty": 13,
+          "unit_cost": 114.5,
+          "total_cost": 1488.5,
+          "eta_day": 3,
+          "delayed": false,
+          "cash_after": 12886.5
+        },
+        "commit": {
+          "day": 1,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 29,
+          "revenue": 5636.4,
+          "purchase_spend": 1488.5,
+          "holding_cost": 121.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4026.1,
+          "cash_end": 18401.1
+        }
+      },
+      {
+        "day": 2,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D02-02",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 7,
+          "delayed": true,
+          "cash_after": 15195.1
+        },
+        "commit": {
+          "day": 2,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 1,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 4.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2426.2,
+          "cash_end": 20827.3
+        }
+      },
+      {
+        "day": 3,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D03-03",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 8,
+          "delayed": true,
+          "cash_after": 17621.3
+        },
+        "commit": {
+          "day": 3,
+          "price": 201.3,
+          "retail_demand": 40,
+          "retail_sold": 14,
+          "stockout_units": 26,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 2818.2,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1008.8,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -1396.6,
+          "cash_end": 19430.7
+        }
+      },
+      {
+        "day": 4,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D04-04",
+          "supplier_id": "S1",
+          "qty": 14,
+          "unit_cost": 114.5,
+          "total_cost": 1603.0,
+          "eta_day": 9,
+          "delayed": true,
+          "cash_after": 17827.7
+        },
+        "commit": {
+          "day": 4,
+          "price": 201.3,
+          "retail_demand": 40,
+          "retail_sold": 0,
+          "stockout_units": 40,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 1603.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1552.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -3155.0,
+          "cash_end": 16275.7
+        }
+      },
+      {
+        "day": 5,
+        "commit": {
+          "day": 5,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 0,
+          "stockout_units": 28,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1086.4,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -1086.4,
+          "cash_end": 15189.3
+        }
+      },
+      {
+        "day": 6,
+        "commit": {
+          "day": 6,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 0,
+          "stockout_units": 28,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1086.4,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -1086.4,
+          "cash_end": 14102.9
+        }
+      },
+      {
+        "day": 7,
+        "commit": {
+          "day": 7,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 5636.4,
+          "cash_end": 19739.3
+        }
+      },
+      {
+        "day": 8,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D08-05",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 10,
+          "delayed": false,
+          "cash_after": 16533.3
+        },
+        "commit": {
+          "day": 8,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2430.4,
+          "cash_end": 22169.7
+        }
+      },
+      {
+        "day": 9,
+        "commit": {
+          "day": 9,
+          "price": 201.3,
+          "retail_demand": 25,
+          "retail_sold": 14,
+          "stockout_units": 11,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 2818.2,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 426.8,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2391.4,
+          "cash_end": 24561.1
+        }
+      },
+      {
+        "day": 10,
+        "commit": {
+          "day": 10,
+          "price": 201.3,
+          "retail_demand": 25,
+          "retail_sold": 25,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 5032.5,
+          "purchase_spend": 0.0,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 5019.9,
+          "cash_end": 29581.0
+        }
+      }
+    ],
+    "v1": [
+      {
+        "day": 1,
+        "morning": {
+          "day": 1,
+          "days_total": 10,
+          "days_left_including_today": 10,
+          "stock": 57,
+          "cash": 14375.0,
+          "current_price": 201.3,
+          "suppliers": {
+            "S1": {
+              "eta": 3,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 2,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 2,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 1,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 1,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 41,
+          "revenue": 4670.4,
+          "purchase_spend": 0.0,
+          "holding_cost": 172.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4498.2,
+          "cash_end": 18873.2
+        }
+      },
+      {
+        "day": 2,
+        "morning": {
+          "day": 2,
+          "days_total": 10,
+          "days_left_including_today": 9,
+          "stock": 41,
+          "cash": 18873.2,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 7,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 3,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 3,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 19
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S3",
+              "qty": 22
+            }
+          ]
+        },
+        "commit": {
+          "day": 2,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 25,
+          "revenue": 4670.4,
+          "purchase_spend": 3355.7,
+          "holding_cost": 105.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 1209.7,
+          "cash_end": 20082.9
+        }
+      },
+      {
+        "day": 3,
+        "morning": {
+          "day": 3,
+          "days_total": 10,
+          "days_left_including_today": 8,
+          "stock": 48,
+          "cash": 20082.9,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 8,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 4,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 4,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 3,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 12
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 15
+            }
+          ]
+        },
+        "commit": {
+          "day": 3,
+          "price": 291.9,
+          "retail_demand": 23,
+          "retail_sold": 23,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 25,
+          "revenue": 6713.7,
+          "purchase_spend": 1957.5,
+          "holding_cost": 105.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4651.2,
+          "cash_end": 24734.1
+        }
+      },
+      {
+        "day": 4,
+        "morning": {
+          "day": 4,
+          "days_total": 10,
+          "days_left_including_today": 7,
+          "stock": 40,
+          "cash": 24734.1,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 9,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 5,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 5,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 14
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S3",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 4,
+          "price": 291.9,
+          "retail_demand": 23,
+          "retail_sold": 23,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 17,
+          "revenue": 6713.7,
+          "purchase_spend": 2476.1,
+          "holding_cost": 71.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4166.2,
+          "cash_end": 28900.3
+        }
+      },
+      {
+        "day": 5,
+        "morning": {
+          "day": 5,
+          "days_total": 10,
+          "days_left_including_today": 6,
+          "stock": 34,
+          "cash": 28900.3,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 7,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 6,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 6,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 14
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 5,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 18,
+          "revenue": 4670.4,
+          "purchase_spend": 1962.5,
+          "holding_cost": 75.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2632.3,
+          "cash_end": 31532.6
+        }
+      },
+      {
+        "day": 6,
+        "morning": {
+          "day": 6,
+          "days_total": 10,
+          "days_left_including_today": 5,
+          "stock": 19,
+          "cash": 31532.6,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 8,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 7,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 7,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "7": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 6,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 4670.4,
+          "purchase_spend": 1832.0,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2825.8,
+          "cash_end": 34358.4
+        }
+      },
+      {
+        "day": 7,
+        "morning": {
+          "day": 7,
+          "days_total": 10,
+          "days_left_including_today": 4,
+          "stock": 19,
+          "cash": 34358.4,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 9,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 8,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 8,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "8": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 7,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 4670.4,
+          "purchase_spend": 1832.0,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2825.8,
+          "cash_end": 37184.2
+        }
+      },
+      {
+        "day": 8,
+        "morning": {
+          "day": 8,
+          "days_total": 10,
+          "days_left_including_today": 3,
+          "stock": 19,
+          "cash": 37184.2,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 10,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 9,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 9,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "9": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 13
+            }
+          ]
+        },
+        "commit": {
+          "day": 8,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 4670.4,
+          "purchase_spend": 1488.5,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 3169.3,
+          "cash_end": 40353.5
+        }
+      },
+      {
+        "day": 9,
+        "morning": {
+          "day": 9,
+          "days_total": 10,
+          "days_left_including_today": 2,
+          "stock": 19,
+          "cash": 40353.5,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 11,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 10,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 10,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "10": 13
+          },
+          "projection_without_orders": [
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 9,
+          "price": 291.9,
+          "retail_demand": 14,
+          "retail_sold": 14,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 5,
+          "revenue": 4086.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 21.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4065.6,
+          "cash_end": 44419.1
+        }
+      },
+      {
+        "day": 10,
+        "morning": {
+          "day": 10,
+          "days_total": 10,
+          "days_left_including_today": 1,
+          "stock": 18,
+          "cash": 44419.1,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 12,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 11,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 11,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 10,
+          "price": 291.9,
+          "retail_demand": 14,
+          "retail_sold": 14,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 4,
+          "revenue": 4086.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 16.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4069.8,
+          "cash_end": 48488.9
+        }
+      }
+    ]
+  },
+  "ce_s1_late": {
+    "baseline": [
+      {
+        "day": 1,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D01-01",
+          "supplier_id": "S1",
+          "qty": 13,
+          "unit_cost": 114.5,
+          "total_cost": 1488.5,
+          "eta_day": 3,
+          "delayed": false,
+          "cash_after": 12886.5
+        },
+        "commit": {
+          "day": 1,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 29,
+          "revenue": 5636.4,
+          "purchase_spend": 1488.5,
+          "holding_cost": 121.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4026.1,
+          "cash_end": 18401.1
+        }
+      },
+      {
+        "day": 2,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D02-02",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 4,
+          "delayed": false,
+          "cash_after": 15195.1
+        },
+        "commit": {
+          "day": 2,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 1,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 4.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2426.2,
+          "cash_end": 20827.3
+        }
+      },
+      {
+        "day": 3,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D03-03",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 5,
+          "delayed": false,
+          "cash_after": 17621.3
+        },
+        "commit": {
+          "day": 3,
+          "price": 201.3,
+          "retail_demand": 40,
+          "retail_sold": 14,
+          "stockout_units": 26,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 2818.2,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1008.8,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -1396.6,
+          "cash_end": 19430.7
+        }
+      },
+      {
+        "day": 4,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D04-04",
+          "supplier_id": "S1",
+          "qty": 14,
+          "unit_cost": 114.5,
+          "total_cost": 1603.0,
+          "eta_day": 6,
+          "delayed": false,
+          "cash_after": 17827.7
+        },
+        "commit": {
+          "day": 4,
+          "price": 201.3,
+          "retail_demand": 40,
+          "retail_sold": 28,
+          "stockout_units": 12,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 1603.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 465.6,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 3567.8,
+          "cash_end": 22998.5
+        }
+      },
+      {
+        "day": 5,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D05-05",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 7,
+          "delayed": false,
+          "cash_after": 19792.5
+        },
+        "commit": {
+          "day": 5,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2430.4,
+          "cash_end": 25428.9
+        }
+      },
+      {
+        "day": 6,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D06-06",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 8,
+          "delayed": false,
+          "cash_after": 22222.9
+        },
+        "commit": {
+          "day": 6,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 14,
+          "stockout_units": 14,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 2818.2,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 543.2,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -931.0,
+          "cash_end": 24497.9
+        }
+      },
+      {
+        "day": 7,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D07-07",
+          "supplier_id": "S1",
+          "qty": 14,
+          "unit_cost": 114.5,
+          "total_cost": 1603.0,
+          "eta_day": 12,
+          "delayed": true,
+          "cash_after": 22894.9
+        },
+        "commit": {
+          "day": 7,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 1603.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4033.4,
+          "cash_end": 28531.3
+        }
+      },
+      {
+        "day": 8,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D08-08",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 13,
+          "delayed": true,
+          "cash_after": 25325.3
+        },
+        "commit": {
+          "day": 8,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2430.4,
+          "cash_end": 30961.7
+        }
+      },
+      {
+        "day": 9,
+        "commit": {
+          "day": 9,
+          "price": 201.3,
+          "retail_demand": 25,
+          "retail_sold": 0,
+          "stockout_units": 25,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 970.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -970.0,
+          "cash_end": 29991.7
+        }
+      },
+      {
+        "day": 10,
+        "commit": {
+          "day": 10,
+          "price": 201.3,
+          "retail_demand": 25,
+          "retail_sold": 0,
+          "stockout_units": 25,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 970.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -970.0,
+          "cash_end": 29021.7
+        }
+      }
+    ],
+    "v1": [
+      {
+        "day": 1,
+        "morning": {
+          "day": 1,
+          "days_total": 10,
+          "days_left_including_today": 10,
+          "stock": 57,
+          "cash": 14375.0,
+          "current_price": 201.3,
+          "suppliers": {
+            "S1": {
+              "eta": 3,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 2,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 2,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 1,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 1,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 41,
+          "revenue": 4670.4,
+          "purchase_spend": 0.0,
+          "holding_cost": 172.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4498.2,
+          "cash_end": 18873.2
+        }
+      },
+      {
+        "day": 2,
+        "morning": {
+          "day": 2,
+          "days_total": 10,
+          "days_left_including_today": 9,
+          "stock": 41,
+          "cash": 18873.2,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 4,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 3,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 3,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 19
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S1",
+              "qty": 22
+            }
+          ]
+        },
+        "commit": {
+          "day": 2,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 25,
+          "revenue": 4670.4,
+          "purchase_spend": 2649.5,
+          "holding_cost": 105.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 1915.9,
+          "cash_end": 20789.1
+        }
+      },
+      {
+        "day": 3,
+        "morning": {
+          "day": 3,
+          "days_total": 10,
+          "days_left_including_today": 8,
+          "stock": 26,
+          "cash": 20789.1,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 5,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 4,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 4,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "4": 22
+          },
+          "projection_without_orders": [
+            {
+              "day": 3,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 12
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 15
+            }
+          ]
+        },
+        "commit": {
+          "day": 3,
+          "price": 291.9,
+          "retail_demand": 23,
+          "retail_sold": 23,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 6713.7,
+          "purchase_spend": 1717.5,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4983.6,
+          "cash_end": 25772.7
+        }
+      },
+      {
+        "day": 4,
+        "morning": {
+          "day": 4,
+          "days_total": 10,
+          "days_left_including_today": 7,
+          "stock": 25,
+          "cash": 25772.7,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 6,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 5,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 5,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "5": 15
+          },
+          "projection_without_orders": [
+            {
+              "day": 4,
+              "demand": 22,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 14
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 4,
+          "price": 291.9,
+          "retail_demand": 23,
+          "retail_sold": 23,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 2,
+          "revenue": 6713.7,
+          "purchase_spend": 1962.5,
+          "holding_cost": 8.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4742.8,
+          "cash_end": 30515.5
+        }
+      },
+      {
+        "day": 5,
+        "morning": {
+          "day": 5,
+          "days_total": 10,
+          "days_left_including_today": 6,
+          "stock": 18,
+          "cash": 30515.5,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 7,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 6,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 6,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "6": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 14
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 1
+            },
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 5,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 2,
+          "revenue": 4670.4,
+          "purchase_spend": 1962.5,
+          "holding_cost": 8.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2699.5,
+          "cash_end": 33215.0
+        }
+      },
+      {
+        "day": 6,
+        "morning": {
+          "day": 6,
+          "days_total": 10,
+          "days_left_including_today": 5,
+          "stock": 19,
+          "cash": 33215.0,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 8,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 7,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 7,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "7": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 6,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 4670.4,
+          "purchase_spend": 1832.0,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2825.8,
+          "cash_end": 36040.8
+        }
+      },
+      {
+        "day": 7,
+        "morning": {
+          "day": 7,
+          "days_total": 10,
+          "days_left_including_today": 4,
+          "stock": 19,
+          "cash": 36040.8,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 12,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 8,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 8,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "8": 16
+          },
+          "projection_without_orders": [
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 7,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 3,
+          "revenue": 4670.4,
+          "purchase_spend": 2088.0,
+          "holding_cost": 12.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2569.8,
+          "cash_end": 38610.6
+        }
+      },
+      {
+        "day": 8,
+        "morning": {
+          "day": 8,
+          "days_total": 10,
+          "days_left_including_today": 3,
+          "stock": 35,
+          "cash": 38610.6,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 13,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 9,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 9,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 13
+            }
+          ]
+        },
+        "commit": {
+          "day": 8,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 19,
+          "revenue": 4670.4,
+          "purchase_spend": 1696.5,
+          "holding_cost": 79.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2894.1,
+          "cash_end": 41504.7
+        }
+      },
+      {
+        "day": 9,
+        "morning": {
+          "day": 9,
+          "days_total": 10,
+          "days_left_including_today": 2,
+          "stock": 32,
+          "cash": 41504.7,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 14,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 10,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 10,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 9,
+          "price": 291.9,
+          "retail_demand": 14,
+          "retail_sold": 14,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 18,
+          "revenue": 4086.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 75.6,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4011.0,
+          "cash_end": 45515.7
+        }
+      },
+      {
+        "day": 10,
+        "morning": {
+          "day": 10,
+          "days_total": 10,
+          "days_left_including_today": 1,
+          "stock": 18,
+          "cash": 45515.7,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 12,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 11,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 11,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 10,
+          "price": 291.9,
+          "retail_demand": 14,
+          "retail_sold": 14,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 4,
+          "revenue": 4086.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 16.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4069.8,
+          "cash_end": 49585.5
+        }
+      }
+    ]
+  },
+  "ce_s1_prolonged": {
+    "baseline": [
+      {
+        "day": 1,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D01-01",
+          "supplier_id": "S1",
+          "qty": 13,
+          "unit_cost": 114.5,
+          "total_cost": 1488.5,
+          "eta_day": 3,
+          "delayed": false,
+          "cash_after": 12886.5
+        },
+        "commit": {
+          "day": 1,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 29,
+          "revenue": 5636.4,
+          "purchase_spend": 1488.5,
+          "holding_cost": 121.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4026.1,
+          "cash_end": 18401.1
+        }
+      },
+      {
+        "day": 2,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D02-02",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 7,
+          "delayed": true,
+          "cash_after": 15195.1
+        },
+        "commit": {
+          "day": 2,
+          "price": 201.3,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 1,
+          "revenue": 5636.4,
+          "purchase_spend": 3206.0,
+          "holding_cost": 4.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2426.2,
+          "cash_end": 20827.3
+        }
+      },
+      {
+        "day": 3,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D03-03",
+          "supplier_id": "S1",
+          "qty": 28,
+          "unit_cost": 114.5,
+          "total_cost": 3206.0,
+          "eta_day": 8,
+          "delayed": true,
+          "cash_after": 17621.3
+        },
+        "commit": {
+          "day": 3,
+          "price": 201.3,
+          "retail_demand": 49,
+          "retail_sold": 14,
+          "stockout_units": 35,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 2818.2,
+          "purchase_spend": 3206.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1358.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -1745.8,
+          "cash_end": 19081.5
+        }
+      },
+      {
+        "day": 4,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D04-04",
+          "supplier_id": "S1",
+          "qty": 14,
+          "unit_cost": 114.5,
+          "total_cost": 1603.0,
+          "eta_day": 9,
+          "delayed": true,
+          "cash_after": 17478.5
+        },
+        "commit": {
+          "day": 4,
+          "price": 201.3,
+          "retail_demand": 45,
+          "retail_sold": 0,
+          "stockout_units": 45,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 1603.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 1746.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -3349.0,
+          "cash_end": 15732.5
+        }
+      },
+      {
+        "day": 5,
+        "commit": {
+          "day": 5,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 0,
+          "stockout_units": 22,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 853.6,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -853.6,
+          "cash_end": 14878.9
+        }
+      },
+      {
+        "day": 6,
+        "commit": {
+          "day": 6,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 0,
+          "stockout_units": 22,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 0.0,
+          "purchase_spend": 0.0,
+          "holding_cost": 0.0,
+          "stockout_penalty": 853.6,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": -853.6,
+          "cash_end": 14025.3
+        }
+      },
+      {
+        "day": 7,
+        "commit": {
+          "day": 7,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 22,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 6,
+          "revenue": 4428.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 25.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4403.4,
+          "cash_end": 18428.7
+        }
+      },
+      {
+        "day": 8,
+        "order": {
+          "repeated": false,
+          "order_id": "ORD-D08-05",
+          "supplier_id": "S1",
+          "qty": 22,
+          "unit_cost": 114.5,
+          "total_cost": 2519.0,
+          "eta_day": 10,
+          "delayed": false,
+          "cash_after": 15909.7
+        },
+        "commit": {
+          "day": 8,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 22,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 12,
+          "revenue": 4428.6,
+          "purchase_spend": 2519.0,
+          "holding_cost": 50.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 1859.2,
+          "cash_end": 20287.9
+        }
+      },
+      {
+        "day": 9,
+        "commit": {
+          "day": 9,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 22,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 4,
+          "revenue": 4428.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 16.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4411.8,
+          "cash_end": 24699.7
+        }
+      },
+      {
+        "day": 10,
+        "commit": {
+          "day": 10,
+          "price": 201.3,
+          "retail_demand": 22,
+          "retail_sold": 22,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 4,
+          "revenue": 4428.6,
+          "purchase_spend": 0.0,
+          "holding_cost": 16.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4411.8,
+          "cash_end": 29111.5
+        }
+      }
+    ],
+    "v1": [
+      {
+        "day": 1,
+        "morning": {
+          "day": 1,
+          "days_total": 10,
+          "days_left_including_today": 10,
+          "stock": 57,
+          "cash": 14375.0,
+          "current_price": 201.3,
+          "suppliers": {
+            "S1": {
+              "eta": 3,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 2,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 2,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 1,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 1,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 41,
+          "revenue": 4670.4,
+          "purchase_spend": 0.0,
+          "holding_cost": 172.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 4498.2,
+          "cash_end": 18873.2
+        }
+      },
+      {
+        "day": 2,
+        "morning": {
+          "day": 2,
+          "days_total": 10,
+          "days_left_including_today": 9,
+          "stock": 41,
+          "cash": 18873.2,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 7,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 3,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 3,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 2,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 3,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 16,
+              "short": 7
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 10
+            }
+          ]
+        },
+        "commit": {
+          "day": 2,
+          "price": 291.9,
+          "retail_demand": 16,
+          "retail_sold": 16,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 25,
+          "revenue": 4670.4,
+          "purchase_spend": 1305.0,
+          "holding_cost": 105.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 3260.4,
+          "cash_end": 22133.6
+        }
+      },
+      {
+        "day": 3,
+        "morning": {
+          "day": 3,
+          "days_total": 10,
+          "days_left_including_today": 8,
+          "stock": 35,
+          "cash": 22133.6,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 8,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 4,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 4,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 3,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 4,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 13
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 3,
+          "price": 291.9,
+          "retail_demand": 28,
+          "retail_sold": 28,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 7,
+          "revenue": 8173.2,
+          "purchase_spend": 2088.0,
+          "holding_cost": 29.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 6055.8,
+          "cash_end": 28189.4
+        }
+      },
+      {
+        "day": 4,
+        "morning": {
+          "day": 4,
+          "days_total": 10,
+          "days_left_including_today": 7,
+          "stock": 23,
+          "cash": 28189.4,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 9,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 5,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 5,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 4,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 9
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 16
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 12
+            },
+            {
+              "supplier_id": "S3",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 4,
+          "price": 291.9,
+          "retail_demand": 25,
+          "retail_sold": 23,
+          "stockout_units": 2,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 0,
+          "revenue": 6713.7,
+          "purchase_spend": 3911.6,
+          "holding_cost": 0.0,
+          "stockout_penalty": 77.6,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2724.5,
+          "cash_end": 30913.9
+        }
+      },
+      {
+        "day": 5,
+        "morning": {
+          "day": 5,
+          "days_total": 10,
+          "days_left_including_today": 6,
+          "stock": 28,
+          "cash": 30913.9,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 10,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 6,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 6,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 5,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 4
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 16
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 7
+            },
+            {
+              "supplier_id": "S3",
+              "qty": 16
+            }
+          ]
+        },
+        "commit": {
+          "day": 5,
+          "price": 291.9,
+          "retail_demand": 13,
+          "retail_sold": 13,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 15,
+          "revenue": 3794.7,
+          "purchase_spend": 3259.1,
+          "holding_cost": 63.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 472.6,
+          "cash_end": 31386.5
+        }
+      },
+      {
+        "day": 6,
+        "morning": {
+          "day": 6,
+          "days_total": 10,
+          "days_left_including_today": 5,
+          "stock": 38,
+          "cash": 31386.5,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 11,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 7,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 7,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 6,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 10
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S2",
+              "qty": 13
+            }
+          ]
+        },
+        "commit": {
+          "day": 6,
+          "price": 291.9,
+          "retail_demand": 13,
+          "retail_sold": 13,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 25,
+          "revenue": 3794.7,
+          "purchase_spend": 1696.5,
+          "holding_cost": 105.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 1993.2,
+          "cash_end": 33379.7
+        }
+      },
+      {
+        "day": 7,
+        "morning": {
+          "day": 7,
+          "days_total": 10,
+          "days_left_including_today": 4,
+          "stock": 38,
+          "cash": 33379.7,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 9,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 8,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 8,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 7,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 10
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 13
+            }
+          ]
+        },
+        "commit": {
+          "day": 7,
+          "price": 291.9,
+          "retail_demand": 12,
+          "retail_sold": 12,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 26,
+          "revenue": 3502.8,
+          "purchase_spend": 1488.5,
+          "holding_cost": 109.2,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 1905.1,
+          "cash_end": 35284.8
+        }
+      },
+      {
+        "day": 8,
+        "morning": {
+          "day": 8,
+          "days_total": 10,
+          "days_left_including_today": 3,
+          "stock": 26,
+          "cash": 35284.8,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 10,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 9,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 9,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "9": 13
+          },
+          "projection_without_orders": [
+            {
+              "day": 8,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 9
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": [
+            {
+              "supplier_id": "S1",
+              "qty": 9
+            }
+          ]
+        },
+        "commit": {
+          "day": 8,
+          "price": 291.9,
+          "retail_demand": 12,
+          "retail_sold": 12,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 14,
+          "revenue": 3502.8,
+          "purchase_spend": 1030.5,
+          "holding_cost": 58.8,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 2413.5,
+          "cash_end": 37698.3
+        }
+      },
+      {
+        "day": 9,
+        "morning": {
+          "day": 9,
+          "days_total": 10,
+          "days_left_including_today": 2,
+          "stock": 27,
+          "cash": 37698.3,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 11,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 10,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 10,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {
+            "10": 9
+          },
+          "projection_without_orders": [
+            {
+              "day": 9,
+              "demand": 16,
+              "short": 0
+            },
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 9,
+          "price": 291.9,
+          "retail_demand": 12,
+          "retail_sold": 12,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 15,
+          "revenue": 3502.8,
+          "purchase_spend": 0.0,
+          "holding_cost": 63.0,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 3439.8,
+          "cash_end": 41138.1
+        }
+      },
+      {
+        "day": 10,
+        "morning": {
+          "day": 10,
+          "days_total": 10,
+          "days_left_including_today": 1,
+          "stock": 24,
+          "cash": 41138.1,
+          "current_price": 291.9,
+          "suppliers": {
+            "S1": {
+              "eta": 12,
+              "cost": 114.5,
+              "limit": 95
+            },
+            "S2": {
+              "eta": 11,
+              "cost": 130.5,
+              "limit": 90
+            },
+            "S3": {
+              "eta": 11,
+              "cost": 146.6,
+              "limit": 50
+            }
+          },
+          "arrivals": {},
+          "projection_without_orders": [
+            {
+              "day": 10,
+              "demand": 16,
+              "short": 0
+            }
+          ],
+          "suggested_price": 291.9,
+          "suggested_orders": []
+        },
+        "commit": {
+          "day": 10,
+          "price": 291.9,
+          "retail_demand": 12,
+          "retail_sold": 12,
+          "stockout_units": 0,
+          "b2b_delivered": 0,
+          "b2b_missed": 0,
+          "spoiled_units": 0,
+          "ending_stock": 12,
+          "revenue": 3502.8,
+          "purchase_spend": 0.0,
+          "holding_cost": 50.4,
+          "stockout_penalty": 0.0,
+          "spoilage_cost": 0.0,
+          "extra_penalties": 0.0,
+          "day_profit": 3452.4,
+          "cash_end": 44590.5
+        }
+      }
+    ]
+  }
+}

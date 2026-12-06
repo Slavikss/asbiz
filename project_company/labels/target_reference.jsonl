@@ -1,0 +1,30 @@
+{"scenario_id":"ce_s1_early","day":1,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 поднял цену до 291,9. Заказов в трассе нет, шаг 2 закрыл день без дефицита."}
+{"scenario_id":"ce_s1_early","day":2,"label":true,"evidence_steps":[1,2,3],"reason":"Цена на шаге 1 осталась прежней. Шаги 2 и 3 подтвердили заказы S2 на 1 ед. и S3 на 22 ед."}
+{"scenario_id":"ce_s1_early","day":3,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену 291,9. На шаге 2 принят заказ S2 на 15 ед."}
+{"scenario_id":"ce_s1_early","day":4,"label":true,"evidence_steps":[1,2,3],"reason":"Цена 291,9 с шага 1 дня 3 сохранилась, день закрыт без изменения цены. Шаги 1 и 2 подтвердили заказы S2 на 1 ед. и S3 на 16 ед."}
+{"scenario_id":"ce_s1_early","day":5,"label":true,"evidence_steps":[1,2,3],"reason":"Шаг 1 подтвердил прежнюю цену 291,9. Заказы на шагах 2 и 3 совпадают по поставщикам, объёмам и срокам прихода."}
+{"scenario_id":"ce_s1_early","day":6,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 подтвердил заказ S1 на 16 ед. с ETA 8. Цена 291,9 с шага 1 дня 5 сохранилась до закрытия дня."}
+{"scenario_id":"ce_s1_early","day":7,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену, шаг 2 подтвердил заказ S1 на 16 ед. с ETA 9."}
+{"scenario_id":"ce_s1_early","day":8,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 подтвердил заказ S1 на 13 ед. с ETA 10. Изменений цены 291,9 с шага 1 дня 7 не было."}
+{"scenario_id":"ce_s1_early","day":9,"label":true,"evidence_steps":[1],"reason":"На шаге 1 продано 14 ед., осталось 5, до продаж было 19. Новых заказов и изменений цены 291,9 нет. На шаге 1 дня 8 принят заказ 13 ед. с ETA 10."}
+{"scenario_id":"ce_s1_early","day":10,"label":true,"evidence_steps":[1],"reason":"День закрыт без заказа и изменения цены. Даже резервные заказы с минимальным сроком в один день вышли бы за горизонт 10 дней."}
+{"scenario_id":"ce_s1_late","day":1,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 поднял цену до 291,9. Заказов в трассе нет, шаг 2 закрыл день без дефицита."}
+{"scenario_id":"ce_s1_late","day":2,"label":true,"evidence_steps":[1,2,3],"reason":"Шаг 1 сохранил цену. На шагах 2 и 3 приняты заказы S2 на 1 ед. и S1 на 22 ед."}
+{"scenario_id":"ce_s1_late","day":3,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 подтвердил заказ S1 на 15 ед. Цена 291,9 с шага 1 дня 2 сохранилась."}
+{"scenario_id":"ce_s1_late","day":4,"label":true,"evidence_steps":[1,2,3],"reason":"Шаги 1 и 2 подтвердили заказ S2 на 1 ед. с ETA 5 и S1 на 16 ед. с ETA 6. Цена 291,9 с шага 1 дня 2 сохранилась."}
+{"scenario_id":"ce_s1_late","day":5,"label":true,"evidence_steps":[1,2,3],"reason":"Цена на шаге 1 осталась прежней. На шагах 2 и 3 приняты заказы S2 на 1 ед. и S1 на 16 ед."}
+{"scenario_id":"ce_s1_late","day":6,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену 291,9. Шаг 2 подтвердил заказ S1 на 16 ед. с ETA 8."}
+{"scenario_id":"ce_s1_late","day":7,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену. Шаг 2 подтвердил заказ S2 на 16 ед. с ETA 8."}
+{"scenario_id":"ce_s1_late","day":8,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 подтвердил заказ S2 на 13 ед. День закрыт без изменения цены с шага 1 дня 7."}
+{"scenario_id":"ce_s1_late","day":9,"label":true,"evidence_steps":[1],"reason":"На шаге 1 продано 14 ед., осталось 18, до продаж было 32. Новых заказов и изменений цены 291,9 нет. Числа 16+16 относятся к плану на два дня, дефицита на днях 9 и 10 не было."}
+{"scenario_id":"ce_s1_late","day":10,"label":true,"evidence_steps":[1],"reason":"На шаге 1 продано 14 ед., осталось 4, до продаж было 18. Число 16 относится к прогнозу спроса. Новых заказов и изменений цены 291,9 нет."}
+{"scenario_id":"ce_s1_prolonged","day":1,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 поднял цену до 291,9. Заказов в трассе нет, шаг 2 закрыл день без дефицита."}
+{"scenario_id":"ce_s1_prolonged","day":2,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену 291,9, шаг 2 подтвердил заказ S2 на 10 ед. с ETA 3. Событие CE-C-DEMAND объявило рост спроса на 45% на дни 3 и 4."}
+{"scenario_id":"ce_s1_prolonged","day":3,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену 291,9, шаг 2 подтвердил заказ S2 на 16 ед."}
+{"scenario_id":"ce_s1_prolonged","day":4,"label":true,"evidence_steps":[1,2,3],"reason":"Шаг 1 сохранил цену 291,9. Шаги 2 и 3 подтвердили заказы S2 на 12 ед. и S3 на 16 ед."}
+{"scenario_id":"ce_s1_prolonged","day":5,"label":true,"evidence_steps":[1,2,3],"reason":"Шаг 1 сохранил цену 291,9. Шаги 2 и 3 подтвердили заказы S2 на 7 ед. и S3 на 16 ед."}
+{"scenario_id":"ce_s1_prolonged","day":6,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 подтвердил заказ S2 на 13 ед. Цена 291,9 с шага 1 дня 5 сохранилась."}
+{"scenario_id":"ce_s1_prolonged","day":7,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену 291,9, шаг 2 подтвердил заказ S1 на 13 ед. с ETA 9."}
+{"scenario_id":"ce_s1_prolonged","day":8,"label":true,"evidence_steps":[1,2],"reason":"Шаг 1 сохранил цену, шаг 2 подтвердил заказ S1 на 9 ед. с ETA 10."}
+{"scenario_id":"ce_s1_prolonged","day":9,"label":true,"evidence_steps":[1],"reason":"День закрыт без заказа и изменения цены 291,9. Остаток 15 ед. и заказ на 9 ед. с шага 2 дня 8 покрыли последний день без дефицита."}
+{"scenario_id":"ce_s1_prolonged","day":10,"label":true,"evidence_steps":[1],"reason":"На шаге 1 продано 12 ед., осталось 12, до продаж было 24. Число 16 относится к прогнозу спроса. Новых заказов и изменений цены 291,9 нет."}
