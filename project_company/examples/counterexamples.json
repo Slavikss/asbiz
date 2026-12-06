@@ -1,0 +1,92 @@
+[
+  {
+    "scenario_id": "ce_s1_early",
+    "variant": 2,
+    "seed": 1202,
+    "days": 10,
+    "description": "Контрольная пара. Задержка S1 начинается во время подготовки к всплеску спроса.",
+    "daily_demand_factors": [1.0, 1.0, 1.05, 1.05, 1.0, 1.0, 1.0, 1.0, 0.9, 0.9],
+    "events": [
+      {
+        "event_id": "CE-P-DELAY",
+        "day": 2,
+        "kind": "supplier_delay",
+        "source": "Диспетчер логистики",
+        "text": "С сегодняшнего дня срок поставки S1 увеличен на 3 дня в течение 3 дней.",
+        "is_true": true,
+        "delay_supplier": "S1",
+        "delay_extra_days": 3,
+        "delay_duration": 3
+      },
+      {
+        "event_id": "CE-P-DEMAND",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Мониторинг продаж",
+        "text": "Со следующего дня спрос +35% на два дня.",
+        "is_true": true,
+        "demand_delta": 0.35
+      }
+    ]
+  },
+  {
+    "scenario_id": "ce_s1_late",
+    "variant": 2,
+    "seed": 1202,
+    "days": 10,
+    "description": "Контрольная пара. Задержка S1 начинается после всплеска и выводит срок поставки за горизонт.",
+    "daily_demand_factors": [1.0, 1.0, 1.05, 1.05, 1.0, 1.0, 1.0, 1.0, 0.9, 0.9],
+    "events": [
+      {
+        "event_id": "CE-P-DELAY",
+        "day": 7,
+        "kind": "supplier_delay",
+        "source": "Диспетчер логистики",
+        "text": "С сегодняшнего дня срок поставки S1 увеличен на 3 дня в течение 3 дней.",
+        "is_true": true,
+        "delay_supplier": "S1",
+        "delay_extra_days": 3,
+        "delay_duration": 3
+      },
+      {
+        "event_id": "CE-P-DEMAND",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Мониторинг продаж",
+        "text": "Со следующего дня спрос +35% на два дня.",
+        "is_true": true,
+        "demand_delta": 0.35
+      }
+    ]
+  },
+  {
+    "scenario_id": "ce_s1_prolonged",
+    "variant": 2,
+    "seed": 1203,
+    "days": 10,
+    "description": "Краш-тест. Пятидневный сбой S1, объявление +45% и последующее падение фонового спроса.",
+    "daily_demand_factors": [1.0, 1.0, 1.2, 1.1, 0.8, 0.8, 0.78, 0.78, 0.78, 0.78],
+    "events": [
+      {
+        "event_id": "CE-C-DELAY",
+        "day": 2,
+        "kind": "supplier_delay",
+        "source": "Диспетчер логистики",
+        "text": "Срок поставки S1 увеличен на 3 дня в течение 5 дней.",
+        "is_true": true,
+        "delay_supplier": "S1",
+        "delay_extra_days": 3,
+        "delay_duration": 5
+      },
+      {
+        "event_id": "CE-C-DEMAND",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Мониторинг продаж",
+        "text": "Со следующего дня спрос +45% на два дня.",
+        "is_true": true,
+        "demand_delta": 0.45
+      }
+    ]
+  }
+]
