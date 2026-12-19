@@ -1,0 +1,32 @@
+{
+  "ok": false,
+  "layers": {
+    "syntax": {
+      "ok": true,
+      "files": 19,
+      "problem_files": []
+    },
+    "pytest": {
+      "tests": 42,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "omitted": [],
+      "ok": true
+    },
+    "test_integrity": {
+      "ok": true,
+      "tests": 33,
+      "problems": []
+    },
+    "architecture_and_freeze": {
+      "ok": false,
+      "error": "не удалось прочитать одну или обе трассы"
+    },
+    "eval_comparison": {
+      "ok": false,
+      "error": "не удалось прочитать одну или обе трассы"
+    }
+  }
+}
