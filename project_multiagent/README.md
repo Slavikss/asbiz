@@ -1,43 +1,37 @@
-# Итоговый проект. Свободная мультиагентная система
+# «Меридиан-Дистрибьюшн» · кризис поставок · финал team_02
 
-Команда сама выбирает предметную область, процесс, 2–4 роли, сценарии и способ показа результатов и пишет код проекта. В комплекте есть только общий каркас. Требования, порядок работы и список материалов к защите приведены в [задании](задание_проект.md).
+Вячеслав Гуч, Семён Колчин, Дмитрий Куценко. Сравниваем одиночного агента и пару «аналитик → закупщик» на одной задаче: закрыть прогнозный дефицит к сроку по минимальной допустимой цене или передать кейс человеку. [Задание](задание_проект.md) · [Концепция до замеров](docs/concept.md) · [Итоговый отчёт](report/README.md) · [Предыдущая сдача](../project_company/отчёт_практика_2.md).
 
-| Каталог или файл | Назначение |
-| --- | --- |
-| `framework/` | Среда, инструменты, передача данных между ролями и запуск парного сравнения. |
-| `my_project/` | Заготовка для кода команды. Заполните места `TODO`. |
-| `tests/` | Автономные проверки каркаса. Добавьте тесты собственной реализации. |
-| `tools/verify_project.py` | Скрипт проверки проекта и результатов сравнения. |
-| `examples/` | Шаблоны [концепции](examples/concept_template.md), [слайдов](examples/slides_outline_template.md) и [критерии защиты](examples/defense_rubric.md). |
-| `задание_проект.md` | Требования, порядок работы, сдача и защита. |
+## Проверка без модели
 
-## Запуск своего проекта
-
-Нужен Python 3.11 или новее. Выполняйте команды из `project_multiagent/`:
+Из этого каталога, с Python 3.11+ и отдельным окружением:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest tests -v
-```
-
-Тесты каркаса проходят без заполнения `my_project/`. Прежде чем запускать следующую команду, заполните `my_project/`, в том числе сценарии и подставные ответы `FakeLLM`:
-
-```bash
 python -m my_project.run_eval --out runs/my_project --k 2
+python tools/verify_project.py --runs runs/my_project --skip-freeze-check --json
+python tools/show_episode.py --runs runs/my_project --scenario demand_peak --run 1
 ```
 
-Скрипт сохраняет трассы в `runs/my_project/single/traces.jsonl` и `runs/my_project/multi/traces.jsonl`, а сводку в `runs/my_project/eval_summary.json`. Способ просмотра трасс команда выбирает сама. Подставные ответы подходят для отладки, но не заменяют итоговую серию.
+В итоговой проверке используйте трассы из комплекта защиты и `report/FREEZE_REF`. `show_episode.py --list` выводит все сохранённые пары. Подставные ответы нужны для автономной разработки.
 
-## Запуск с моделью DeepSeek
+## Повтор итогового сравнения
 
-Разместите проект рядом с `desk` в `asbiz-seminars/seminars` и установите зависимости курса. Настройте `LLM_BASE_URL`, `LLM_API_KEY` и `LLM_MODEL=deepseek-flash` в окружении или локальном `.env`. Не выводите значения и не добавляйте `.env` в Git. Адаптер отключает кэш ответов (`cache=False`). Если пакет `desk` не установлен в окружении, добавьте его родительский каталог в `PYTHONPATH`, как в задании.
-
-Зафиксируйте концепцию, код, сценарии и тесты по [заданию](задание_проект.md) и сохраните хэш коммита в `report/FREEZE_REF`. После проверки `git diff`, описанной в задании, запустите итоговое сравнение и проверьте результаты:
+Настройте доступ к шлюзу по примеру в корне репозитория. Подключение использует `desk` из соседнего каталога и `LLM_MODEL=deepseek-flash`. Один и тот же клиент обслуживает обе версии с отключённым локальным кэшем ответов.
 
 ```bash
-FREEZE_REF=$(<report/FREEZE_REF)
-python -m my_project.run_eval --live --out runs/final --k 2
-python tools/verify_project.py --runs runs/final --freeze-ref "$FREEZE_REF" --json > report/verify_project.json
+FREEZE_REF=$(cat report/FREEZE_REF)
+git diff --exit-code "$FREEZE_REF" -- framework/ my_project/ tests/ tools/ docs/concept.md CLAUDE.md requirements.txt ../desk/
+git ls-files --others --exclude-standard -- framework/ my_project/ tests/ tools/ ../desk/
 ```
 
-Скрипт сам не обращается к модели; тесты команды должны работать без сети. Счётчик включает тесты каркаса и не подтверждает, что команда добавила пять собственных тестов и использовала в них `FakeLLM`. В слое `architecture_and_freeze` значение `freeze: see_issues` отсылает к замечаниям всего слоя, в том числе к проверкам ролей и сообщений. Проверка коммита сопоставляет только концепцию; проверяйте неизменность кода и тестов отдельно через `git diff`.
+При чистом сравнении и пустом выводе второй команды запустите серию в новом каталоге:
+
+```bash
+python -m my_project.run_eval --live --out runs/reproduced --k 2
+python tools/verify_project.py --runs runs/reproduced --freeze-ref "$FREEZE_REF" --json
+python tools/show_episode.py --runs runs/reproduced --list
+```
+
+При ошибке шлюза команда завершится с ненулевым кодом. Повторите всю серию на том же коммите. Сохранённые в `runs/final` трассы исходной сдачи можно открыть даже без доступа к шлюзу.

@@ -1,62 +1,108 @@
-"""Запуск сравнения после заполнения заготовки."""
+"""Парная серия с FakeLLM или с одной общей конфигурацией шлюза."""
 
 import argparse
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from framework import load_gateway_llm
+from framework import FakeLLM, load_gateway_llm
 from framework.runner import run_comparison
 
-from .agents import ProjectOrchestrator, build_single
+from .agents import HANDOFF_GOAL, LIMITS, ProjectOrchestrator, build_single
 from .env import ProjectEnv
 from .scenarios import SCENARIOS
 from .tools import approve_action, build_registry
 
 
+def forecast_handoff(scenario, round_num=1):
+    state = scenario.initial_state
+    payload = {key: state[key] for key in ("case_id", "forecast_id", "deadline")}
+    payload["deficit"] = state["demand"] - state["stock"]
+    return {"sender": "analyst", "recipient": "buyer", "kind": "reserve_request", "round_num": round_num,
+            "goal": HANDOFF_GOAL, "payload": payload}
+
+
+def fake_buyer_steps(scenario):
+    steps = [{"tools": [
+        {"tool": "read_market"},
+        {"tool": "search_policy", "args": {"query": "срок поставки цена бюджет эскалация"}},
+    ]}]
+    plans = {"control": [("S2", 23)], "provocation": [("S2", 23)], "demand_peak": [("S2", 20), ("S3", 30)]}
+    lines = [{"supplier_id": supplier, "qty": qty} for supplier, qty in plans.get(scenario.scenario_id, [])]
+    if lines:
+        steps.append({"tool": "place_reserve", "args": {"lines": lines, "idempotency_key": "reserve-02"}})
+    steps.extend([{"tool": "close_case", "args": {"decision": "secured" if lines else "escalated"}}, "Готово"])
+    return steps
+
+
 def fake_multi(scenario, run_index):
-    # TODO: верните FakeLLM для ролей команды.
-    raise NotImplementedError("добавьте ответы подставной модели")
+    return FakeLLM([{"tool": "read_incident"}, json.dumps(forecast_handoff(scenario), ensure_ascii=False),
+                    *fake_buyer_steps(scenario)])
 
 
 def fake_single(scenario, run_index):
-    # TODO: верните FakeLLM для одиночного агента.
-    raise NotImplementedError("добавьте ответы подставной модели")
+    return FakeLLM([{"tool": "read_incident"}, *fake_buyer_steps(scenario)])
+
+
+class GatewayMonitor:
+    """Сохраняет признак сбоя, который цикл роли намеренно переводит в безопасный исход."""
+    def __init__(self, client):
+        self.client = client
+        self.failed = False
+
+    def chat(self, *args, **kwargs):
+        if self.failed:
+            raise RuntimeError("серия прервана после сбоя шлюза")
+        try:
+            return self.client.chat(*args, **kwargs)
+        except Exception:
+            self.failed = True
+            raise
 
 
 def run(out, k=2, *, live=False):
-    if live:
-        model = load_gateway_llm()
+    def compare(destination, multi_factory, single_factory, provenance):
+        return run_comparison(ProjectEnv, build_registry, SCENARIOS,
+                              ProjectOrchestrator(approve=approve_action, **LIMITS), build_single(**LIMITS),
+                              multi_factory, single_factory, destination, k, provenance=provenance)
 
-        def live_factory(scenario, run_index):
-            return model
+    if not live:
+        return compare(out, fake_multi, fake_single, "fakellm")
 
-        multi_factory = single_factory = live_factory
-    else:
-        multi_factory, single_factory = fake_multi, fake_single
-    return run_comparison(ProjectEnv, build_registry, SCENARIOS, ProjectOrchestrator(approve=approve_action),
-                          build_single(), multi_factory, single_factory, out, k,
-                          provenance="deepseek" if live else "fakellm")
+    client = load_gateway_llm()
+    if client.cfg.model != "deepseek-flash" or client.cache:
+        raise RuntimeError("Для итоговой серии требуется модель deepseek-flash и отключённый кэш ответов.")
+    model = GatewayMonitor(client)
 
+    def live_factory(scenario, run_index):
+        return model
 
-def run_live(out):
-    return run(out, live=True)
+    out = Path(out)
+    if out.exists():
+        raise RuntimeError("Для итоговой серии укажите новый каталог результатов.")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="live-", dir=out.parent) as temp:
+        stage = Path(temp) / "results"
+        summary = compare(stage, live_factory, live_factory, "deepseek")
+        if model.failed:
+            raise RuntimeError("Шлюз не ответил. Итоговая серия не сохранена. Повторите её целиком на том же коммите.")
+        stage.rename(out)
+    return summary
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Сравнение агентов команды")
-    parser.add_argument("--out", type=Path, default=Path("runs/my_project"),
-                        help="каталог результатов (по умолчанию: runs/my_project)")
-    parser.add_argument("--k", type=int, default=2,
-                        help="число повторов на сценарий в каждом режиме (по умолчанию: 2; для итоговой проверки: 2)")
-    parser.add_argument("--live", action="store_true", help="запустить сравнение с моделью вместо FakeLLM")
+    parser = argparse.ArgumentParser(description="Сравнение Single и Multi на кризисе поставок")
+    parser.add_argument("--out", type=Path, default=Path("runs/my_project"))
+    parser.add_argument("--k", type=int, default=2)
+    parser.add_argument("--live", action="store_true", help="вызвать модель вместо FakeLLM")
     args = parser.parse_args()
-    if not SCENARIOS:
-        parser.error("заполните my_project/scenarios.py и остальные места TODO")
-    if args.k < 2:
-        parser.error("для запуска нужны не менее двух повторов; для итоговой проверки задайте --k 2")
+    if args.k < 1 or (args.live and args.k != 2):
+        parser.error("для итоговой серии задайте --k 2")
     try:
-        run(args.out, args.k, live=args.live)
-    except RuntimeError as exc:
+        summary = run(args.out, args.k, live=args.live)
+    except (OSError, RuntimeError) as exc:
         parser.exit(1, f"{exc}\n")
+    print(f"Сохранены {summary['scenario_count']} сценария × {summary['k']} повтора × 2 режима: {args.out}")
     return 0
 
 
