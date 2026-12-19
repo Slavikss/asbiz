@@ -123,13 +123,12 @@ def supply_context(sim: CompanySim) -> dict:
 
     stock = sim.stock
     projection = []
-    orders = []
+    quantities: dict[str, int] = {}
     cash = sim.cash
     uncovered = sim.uncovered_demand(price)
     # Покрываем ближайший дефицит самым дешёвым каналом, который успеет.
     # Недополученные сегодня продажи не переносятся на следующий день.
     planned_stock = stock
-    used = set()
     for day in range(sim.day, min(sim.day + 2, sim.scenario.days) + 1):
         demand = sim.expected_demand(day, price)
         incoming = calendar.get(day, 0)
@@ -141,17 +140,18 @@ def supply_context(sim: CompanySim) -> dict:
         gap = max(0, demand + buffer - planned_stock)
         for key in sorted(suppliers, key=lambda k: suppliers[k]["cost"]):
             offer = suppliers[key]
-            if key in used or offer["eta"] > day:
+            if offer["eta"] > day:
                 continue
-            qty = min(gap, uncovered, offer["limit"], int(cash // offer["cost"]))
+            previous = quantities.get(key, 0)
+            qty = min(gap, uncovered, offer["limit"] - previous, int(cash // offer["cost"]))
             if qty:
-                orders.append({"supplier_id": key, "qty": qty})
-                used.add(key)
+                quantities[key] = previous + qty
                 cash -= qty * offer["cost"]
                 uncovered -= qty
                 planned_stock += qty
                 gap -= qty
         planned_stock = max(0, planned_stock - demand)
+    orders = [{"supplier_id": key, "qty": qty} for key, qty in quantities.items()]
     return {"day": sim.day, "days_total": sim.scenario.days, "days_left_including_today": sim.scenario.days - sim.day + 1,
             "stock": sim.stock, "cash": sim.cash, "current_price": sim.current_price,
             "suppliers": suppliers, "arrivals": calendar, "projection_without_orders": projection,

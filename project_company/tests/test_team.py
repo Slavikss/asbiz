@@ -1,9 +1,10 @@
 import json
+from pathlib import Path
 
 import pytest
 
 from company.agent import run_day_agent, run_episode, supply_context
-from company.scenarios import generate_company_profile, generate_scenarios
+from company.scenarios import generate_company_profile, generate_scenarios, load_custom_scenarios
 from company.sim import CompanySim
 from company.tools import ToolContext, build_registry, default_order_policy
 from tests.fakes import FakeLLM
@@ -110,6 +111,29 @@ def test_calendar_and_projected_shortfalls():
         stock += state["arrivals"].get(row["day"], 0)
         assert row["short"] == max(0, row["demand"] - stock)
         stock = max(0, stock - row["demand"])
+
+
+def test_early_crisis_consolidates_reserve_across_forecast_days():
+    root = Path(__file__).resolve().parents[1]
+    scenarios = load_custom_scenarios(root / "examples/counterexamples.json", 2, "team_02")
+    scenario = next(s for s in scenarios if s.scenario_id == "ce_s1_early")
+    traces = root / "runs/p2/v2_team_02_custom/v1/traces.jsonl"
+    episode = next(row for line in traces.read_text().splitlines()
+                   if (row := json.loads(line))["scenario_id"] == scenario.scenario_id)
+    sim = CompanySim(generate_company_profile(2, "team_02"), scenario)
+    for step in episode["days"][0]["steps"]:
+        result = step["observation"].get("result")
+        if result is None:
+            continue
+        if step["tool"] == "set_price":
+            sim.set_price(result["new_price"])
+        if step["tool"] == "place_order" and not result["repeated"]:
+            sim.place_order(result["supplier_id"], result["qty"])
+    sim.commit_day()
+    state = supply_context(sim)
+    assert state["day"] == 2
+    assert state["suppliers"]["S2"]["eta"] == 3
+    assert state["suggested_orders"] == [{"supplier_id": "S2", "qty": 23}]
 
 
 @pytest.mark.parametrize("invalid_args", ['{"qty":0}', '{"qty":', '[]'])
