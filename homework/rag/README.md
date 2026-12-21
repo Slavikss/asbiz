@@ -2,7 +2,7 @@ RAG по финансовой отчётности. Вячеслав Гуч.
 
 ## Файлы исходной сдачи
 
-Код, тесты, наборы вопросов и результаты перенесены из версии `f5620b6`. Два архива можно скопировать из той же версии. Если Git LFS не установлен, `data/reports.zip` также доступен через кнопку Download в исходном репозитории. [Исходная сдача](https://github.com/Slavikss/hse_rag_homework/tree/f5620b663ad73ed3d693c10950e3da698eebb407)
+Код и результаты взяты из `f5620b6`. Архивы отчётов и индекса можно скачать из той же версии. [Исходная сдача](https://github.com/Slavikss/hse_rag_homework/tree/f5620b663ad73ed3d693c10950e3da698eebb407)
 
 ```bash
 git clone https://github.com/Slavikss/hse_rag_homework.git /tmp/hse-rag-original
