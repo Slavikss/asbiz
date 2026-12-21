@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "layers": {
     "syntax": {
       "ok": true,
@@ -21,12 +21,25 @@
       "problems": []
     },
     "architecture_and_freeze": {
-      "ok": false,
-      "error": "не удалось прочитать одну или обе трассы"
+      "ok": true,
+      "issues": [],
+      "episodes_with_handoffs": 8,
+      "freeze": "verified"
     },
     "eval_comparison": {
-      "ok": false,
-      "error": "не удалось прочитать одну или обе трассы"
+      "ok": true,
+      "issues": [],
+      "k": 2,
+      "metrics": {
+        "single": {
+          "pass@k": 1.0,
+          "pass^k": 1.0
+        },
+        "multi": {
+          "pass@k": 1.0,
+          "pass^k": 1.0
+        }
+      }
     }
   }
 }
