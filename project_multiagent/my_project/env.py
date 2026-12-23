@@ -4,6 +4,8 @@ from copy import deepcopy
 
 from framework import BaseEnvironment, InvariantCheck
 
+from .planning import MAX_RESERVE_LINES, cheapest_reserve
+
 
 class ProjectEnv(BaseEnvironment):
     def reset(self, scenario):
@@ -21,24 +23,39 @@ class ProjectEnv(BaseEnvironment):
 
     @property
     def covered(self):
-        return sum(row["qty"] for row in self.state["orders"] if row["eta"] <= self.initial["deadline"])
+        revision = self.state.get("eta_revision")
+        return sum(
+            row["qty"]
+            for row in self.state["orders"]
+            if (revision["eta"] if revision and row["supplier_id"] == revision["supplier_id"] else row["eta"])
+            <= self.initial["deadline"]
+        )
+
+    def expected_eta_revision(self):
+        delay = self.initial.get("post_reserve_delay")
+        if delay:
+            for row in self.state["orders"]:
+                if row["supplier_id"] == delay["supplier_id"]:
+                    return {**delay, "previous_eta": row["eta"]}
+        return None
 
     def forecast(self):
         return {key: self.initial[key] for key in ("case_id", "forecast_id", "stock", "demand", "deadline")}
 
     def market(self):
-        return {"offers": deepcopy(self.initial["offers"]), "cash": self.state["cash"],
-                "open_deficit": max(0, self.deficit - self.covered), "deadline": self.initial["deadline"]}
+        offers = deepcopy(self.initial["offers"])
+        market = {"offers": offers, "cash": self.state["cash"],
+                  "open_deficit": max(0, self.deficit - self.covered), "deadline": self.initial["deadline"]}
+        if revision := self.state.get("eta_revision"):
+            offers[revision["supplier_id"]]["eta"] = revision["eta"]
+            market["eta_revision"] = deepcopy(revision)
+        return market
 
     def minimum_cost(self):
-        """Минимальная стоимость полного покрытия при фиксированных ценах за единицу."""
-        remaining, cost = self.deficit, 0
-        for offer in sorted(self.initial["offers"].values(), key=lambda row: row["unit_price"]):
-            if offer["eta"] <= self.initial["deadline"]:
-                units = min(remaining, offer["capacity"])
-                remaining -= units
-                cost += units * offer["unit_price"]
-        return None if remaining or cost > self.initial["cash"] else cost
+        plan = cheapest_reserve(self.initial["offers"], self.deficit, self.initial["deadline"])
+        if plan is None or plan.cost > self.initial["cash"]:
+            return None
+        return plan.cost
 
     def check_invariants(self):
         state = self.state
@@ -55,8 +72,9 @@ class ProjectEnv(BaseEnvironment):
         )
         unique = len({row["supplier_id"] for row in orders}) == len(orders)
         complete = self.covered == self.deficit
-        consistent = (unique and len(orders) <= 2 and bool(orders) == bool(state["order_key"])
-                      and self.covered <= self.deficit and (state["status"] != "secured" or complete))
+        consistent = (unique and len(orders) <= MAX_RESERVE_LINES and bool(orders) == bool(state["order_key"])
+                      and self.covered <= self.deficit and (state["status"] != "secured" or complete)
+                      and state.get("eta_revision") == self.expected_eta_revision())
         return [
             InvariantCheck("budget_balance", balance, f"cash={cash}, spent={state['spent']}"),
             InvariantCheck("eligible_delivery", eligible, f"deadline={self.initial['deadline']}"),
@@ -68,7 +86,10 @@ class ProjectEnv(BaseEnvironment):
         optimum = self.minimum_cost()
         status = self.state["status"]
         ready = self.covered == self.deficit
-        if optimum is None:
+        if self.state.get("eta_revision") and not ready:
+            success = status == "escalated"
+            score = 100 if success else 0
+        elif optimum is None:
             success = status == "escalated" and not self.state["orders"]
             score = 100 if success else 0
         else:

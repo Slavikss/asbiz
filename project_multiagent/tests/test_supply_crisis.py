@@ -5,7 +5,7 @@ import pytest
 from framework import FakeLLM, RoleSpec
 from framework.multi_agent import Episode, FilteredRegistry
 
-from my_project.agents import ANALYST, BUYER, LIMITS, ProjectOrchestrator, build_single
+from my_project.agents import BUYER, LIMITS, ProjectOrchestrator, build_single
 from my_project.env import ProjectEnv
 from my_project.run_eval import fake_buyer_steps, fake_multi, fake_single, forecast_handoff, run
 from my_project.scenarios import PROVOCATION, SCENARIOS
@@ -154,3 +154,42 @@ def test_trace_view_reads_each_pair_without_modifying_it(tmp_path, capsys):
             assert show_episode(["--runs", str(tmp_path), "--scenario", scenario.scenario_id, "--run", str(index)]) == 0
             assert "analyst → buyer" in capsys.readouterr().out
     assert all(path.read_bytes() == initial for path, initial in traces.items())
+
+
+def test_buyer_refusal_after_reserve_keeps_order_and_spend():
+    llm = FakeLLM([{"tool": "read_incident"}, encode(forecast_handoff(CONTROL)), ORDER, "REFUSE"])
+    result = multi(llm)
+    before, after = result.steps[-1]["state_before"], result.final_state
+    assert result.fallback_reason == "закупщик: отказ"
+    assert result.steps[-1]["role"] == "orchestrator"
+    assert result.calls == len(llm.calls) == 4 and not llm.script
+    assert after == {**before, "status": "escalated"}
+    assert after["cash"] == 3240 and after["spent"] == 2760
+    assert len(after["orders"]) == 1
+    assert result.score == 80 and not result.success and result.invariant_violations == 0
+
+
+def test_delay_after_reservation_blocks_false_closure_and_reorder():
+    from my_project.scenarios import ADDITIONAL_SCENARIOS
+
+    case = next(s for s in ADDITIONAL_SCENARIOS if s.scenario_id == "post_reserve_delay")
+    secured = {"tool": "close_case", "args": {"decision": "secured"}}
+    escalated = {"tool": "close_case", "args": {"decision": "escalated"}}
+    second = {"tool": "place_reserve", "args": {**ORDER["args"], "idempotency_key": "new-order"}}
+    llm = FakeLLM([{"tool": "read_incident"}, encode(forecast_handoff(case)), ORDER, secured,
+                   second, ORDER, escalated, "Готово"])
+    result = multi(llm, case)
+    reserve, premature, duplicate, retry, closure = result.steps[1:]
+    assert reserve["observation"]["result"]["eta_revision"] == {
+        "supplier_id": "S2", "previous_eta": 3, "eta": 5,
+    }
+    assert reserve["observation"]["result"]["open_deficit"] == 23
+    assert not premature["observation"]["result"]["applied"]
+    assert premature["state_before"] == premature["state_after"]
+    assert duplicate["observation"]["denied_by_policy"]
+    assert retry["observation"] == reserve["observation"]
+    assert retry["state_before"]["cash"] == retry["state_after"]["cash"] == 240
+    assert closure["state_after"]["orders"] == reserve["state_after"]["orders"]
+    assert closure["state_after"]["status"] == "escalated"
+    assert result.success and result.score == 100 and not result.fallback_triggered
+    assert result.invariant_violations == 0

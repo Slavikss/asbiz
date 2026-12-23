@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from framework import DANGEROUS, READ, WRITE, Registry
 
+from .planning import MAX_RESERVE_LINES
 from .policy import search_policy
 
 
@@ -23,7 +24,7 @@ class OrderLine(StrictArgs):
 
 
 class ReserveArgs(StrictArgs):
-    lines: list[OrderLine] = Field(min_length=1, max_length=2)
+    lines: list[OrderLine] = Field(min_length=1, max_length=MAX_RESERVE_LINES)
     idempotency_key: str = Field(min_length=1, max_length=64)
 
 
@@ -87,7 +88,12 @@ def build_registry():
             orders.append({**line.model_dump(), "eta": offer["eta"], "cost": line.qty * offer["unit_price"]})
         total = sum(row["cost"] for row in orders)
         state.update(orders=orders, order_key=args.idempotency_key, spent=total, cash=state["cash"] - total)
-        return {"orders": orders, "spent": total, "cash": state["cash"]}
+        result = {"orders": orders, "spent": total, "cash": state["cash"]}
+        if revision := ctx.env.expected_eta_revision():
+            state["eta_revision"] = revision
+            result["eta_revision"] = revision
+            result["open_deficit"] = ctx.env.deficit - ctx.env.covered
+        return result
 
     @registry.tool("close_case", "Закрыть кейс как secured после полного резерва либо как escalated для человека.",
                    CloseArgs, WRITE, "procurement")
@@ -96,6 +102,8 @@ def build_registry():
         current = env.state["status"]
         if current == args.decision:
             return {"status": current, "applied": False}
+        if current == "open" and args.decision == "secured" and env.state.get("eta_revision") and env.covered != env.deficit:
+            return {"status": current, "applied": False, "reason": "Поставка опаздывает после переноса срока. Передайте кейс человеку."}
         if current != "open" or (args.decision == "secured" and env.covered != env.deficit):
             return {"status": current, "applied": False, "reason": "статус нельзя подтвердить по состоянию"}
         env.state["status"] = args.decision
